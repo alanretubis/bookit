@@ -1,0 +1,7 @@
+{
+  "name": "bookit",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ]
+}
