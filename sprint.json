@@ -5,7 +5,7 @@
     "goal": "Deliver the minimum end-to-end flow: a customer can view a salon's services and staff availability, and complete a booking.",
     "start_date": "2026-08-17",
     "end_date": "2026-08-28",
-    "repository": "your-org/bookit",
+    "repository": "alanretubis/bookit",
     "spec_ref": "SPEC.md#3-scope--mvp-features",
     "status": "planned"
   },
@@ -15,12 +15,14 @@
       "title": "Define core DB schema (Salon, Service, Staff, Availability, Booking)",
       "description": "Create initial PostgreSQL schema and migrations for the entities described in SPEC.md §6.",
       "github_issue": {
-        "number": 1,
-        "url": "https://github.com/your-org/bookit/issues/1"
+        "number": 2,
+        "url": "https://github.com/alanretubis/bookit/issues/2"
       },
       "type": "backend",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
+      "branch": "feature/1-core-db-schema",
+      "pr": "https://github.com/alanretubis/bookit/pull/1",
       "labels": ["backend", "database", "sprint-1"],
       "estimate_points": 5,
       "depends_on": [],
@@ -35,8 +37,8 @@
       "title": "Build availability engine (conflict-free slot calculation)",
       "description": "Given a staff member, service duration, and date range, return bookable time slots with no double-booking.",
       "github_issue": {
-        "number": 2,
-        "url": "https://github.com/your-org/bookit/issues/2"
+        "number": null,
+        "url": null
       },
       "type": "backend",
       "priority": "P0",
@@ -56,8 +58,8 @@
       "title": "Salon profile & service catalog API",
       "description": "CRUD endpoints for salon admins to manage salon profile and service catalog (SPEC.md §3.2).",
       "github_issue": {
-        "number": 3,
-        "url": "https://github.com/your-org/bookit/issues/3"
+        "number": null,
+        "url": null
       },
       "type": "backend",
       "priority": "P1",
@@ -76,8 +78,8 @@
       "title": "Customer booking flow UI",
       "description": "Frontend flow: browse salon -> select service -> select staff/time -> confirm booking (SPEC.md §3.1).",
       "github_issue": {
-        "number": 4,
-        "url": "https://github.com/your-org/bookit/issues/4"
+        "number": null,
+        "url": null
       },
       "type": "frontend",
       "priority": "P0",
@@ -97,8 +99,8 @@
       "title": "Email confirmation on booking creation",
       "description": "Send a transactional confirmation email when a booking is created (SPEC.md §3.1).",
       "github_issue": {
-        "number": 5,
-        "url": "https://github.com/your-org/bookit/issues/5"
+        "number": null,
+        "url": null
       },
       "type": "backend",
       "priority": "P2",
