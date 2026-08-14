@@ -5,7 +5,7 @@
     "goal": "Deliver the minimum end-to-end flow: a customer can view a salon's services and staff availability, and complete a booking.",
     "start_date": "2026-08-17",
     "end_date": "2026-08-28",
-    "repository": "your-org/bookit",
+    "repository": "alanretubis/bookit",
     "spec_ref": "SPEC.md#3-scope--mvp-features",
     "status": "planned"
   },
@@ -16,11 +16,12 @@
       "description": "Create initial PostgreSQL schema and migrations for the entities described in SPEC.md §6.",
       "github_issue": {
         "number": 1,
-        "url": "https://github.com/your-org/bookit/issues/1"
+        "url": "https://github.com/alanretubis/bookit/issues/1"
       },
       "type": "backend",
       "priority": "P0",
-      "status": "todo",
+      "status": "in_review",
+      "branch": "feature/1-core-db-schema",
       "labels": ["backend", "database", "sprint-1"],
       "estimate_points": 5,
       "depends_on": [],
@@ -36,7 +37,7 @@
       "description": "Given a staff member, service duration, and date range, return bookable time slots with no double-booking.",
       "github_issue": {
         "number": 2,
-        "url": "https://github.com/your-org/bookit/issues/2"
+        "url": "https://github.com/alanretubis/bookit/issues/2"
       },
       "type": "backend",
       "priority": "P0",
@@ -57,7 +58,7 @@
       "description": "CRUD endpoints for salon admins to manage salon profile and service catalog (SPEC.md §3.2).",
       "github_issue": {
         "number": 3,
-        "url": "https://github.com/your-org/bookit/issues/3"
+        "url": "https://github.com/alanretubis/bookit/issues/3"
       },
       "type": "backend",
       "priority": "P1",
@@ -77,7 +78,7 @@
       "description": "Frontend flow: browse salon -> select service -> select staff/time -> confirm booking (SPEC.md §3.1).",
       "github_issue": {
         "number": 4,
-        "url": "https://github.com/your-org/bookit/issues/4"
+        "url": "https://github.com/alanretubis/bookit/issues/4"
       },
       "type": "frontend",
       "priority": "P0",
@@ -98,7 +99,7 @@
       "description": "Send a transactional confirmation email when a booking is created (SPEC.md §3.1).",
       "github_issue": {
         "number": 5,
-        "url": "https://github.com/your-org/bookit/issues/5"
+        "url": "https://github.com/alanretubis/bookit/issues/5"
       },
       "type": "backend",
       "priority": "P2",
