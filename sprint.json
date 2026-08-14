@@ -1,0 +1,116 @@
+{
+  "sprint": {
+    "id": "sprint-01",
+    "name": "Sprint 1 — Core Booking Flow (M1)",
+    "goal": "Deliver the minimum end-to-end flow: a customer can view a salon's services and staff availability, and complete a booking.",
+    "start_date": "2026-08-17",
+    "end_date": "2026-08-28",
+    "repository": "your-org/bookit",
+    "spec_ref": "SPEC.md#3-scope--mvp-features",
+    "status": "planned"
+  },
+  "tasks": [
+    {
+      "id": "BOOKIT-101",
+      "title": "Define core DB schema (Salon, Service, Staff, Availability, Booking)",
+      "description": "Create initial PostgreSQL schema and migrations for the entities described in SPEC.md §6.",
+      "github_issue": {
+        "number": 1,
+        "url": "https://github.com/your-org/bookit/issues/1"
+      },
+      "type": "backend",
+      "priority": "P0",
+      "status": "todo",
+      "labels": ["backend", "database", "sprint-1"],
+      "estimate_points": 5,
+      "depends_on": [],
+      "acceptance_criteria": [
+        "Migration creates Salon, Service, Staff, StaffService, Availability, Booking tables",
+        "Foreign keys and indexes match relationships in SPEC.md",
+        "Migrations run cleanly up and down"
+      ]
+    },
+    {
+      "id": "BOOKIT-102",
+      "title": "Build availability engine (conflict-free slot calculation)",
+      "description": "Given a staff member, service duration, and date range, return bookable time slots with no double-booking.",
+      "github_issue": {
+        "number": 2,
+        "url": "https://github.com/your-org/bookit/issues/2"
+      },
+      "type": "backend",
+      "priority": "P0",
+      "status": "todo",
+      "labels": ["backend", "scheduling", "sprint-1"],
+      "estimate_points": 8,
+      "depends_on": ["BOOKIT-101"],
+      "acceptance_criteria": [
+        "Returns only slots within staff working hours",
+        "Excludes slots overlapping existing bookings",
+        "Booking creation is transactional and race-condition safe",
+        "Unit tests cover overlapping-booking edge cases"
+      ]
+    },
+    {
+      "id": "BOOKIT-103",
+      "title": "Salon profile & service catalog API",
+      "description": "CRUD endpoints for salon admins to manage salon profile and service catalog (SPEC.md §3.2).",
+      "github_issue": {
+        "number": 3,
+        "url": "https://github.com/your-org/bookit/issues/3"
+      },
+      "type": "backend",
+      "priority": "P1",
+      "status": "todo",
+      "labels": ["backend", "api", "sprint-1"],
+      "estimate_points": 5,
+      "depends_on": ["BOOKIT-101"],
+      "acceptance_criteria": [
+        "Admin can create/update/delete services",
+        "RBAC enforced: only salon admin can modify their own salon's data",
+        "Endpoints covered by integration tests"
+      ]
+    },
+    {
+      "id": "BOOKIT-104",
+      "title": "Customer booking flow UI",
+      "description": "Frontend flow: browse salon -> select service -> select staff/time -> confirm booking (SPEC.md §3.1).",
+      "github_issue": {
+        "number": 4,
+        "url": "https://github.com/your-org/bookit/issues/4"
+      },
+      "type": "frontend",
+      "priority": "P0",
+      "status": "todo",
+      "labels": ["frontend", "ui", "sprint-1"],
+      "estimate_points": 8,
+      "depends_on": ["BOOKIT-102", "BOOKIT-103"],
+      "acceptance_criteria": [
+        "Mobile-first responsive layout, usable at 375px width",
+        "Meets WCAG 2.1 AA on the booking flow",
+        "Guest checkout works without an account",
+        "Booking confirmation screen shown on success"
+      ]
+    },
+    {
+      "id": "BOOKIT-105",
+      "title": "Email confirmation on booking creation",
+      "description": "Send a transactional confirmation email when a booking is created (SPEC.md §3.1).",
+      "github_issue": {
+        "number": 5,
+        "url": "https://github.com/your-org/bookit/issues/5"
+      },
+      "type": "backend",
+      "priority": "P2",
+      "status": "todo",
+      "labels": ["backend", "notifications", "sprint-1"],
+      "estimate_points": 3,
+      "depends_on": ["BOOKIT-102"],
+      "acceptance_criteria": [
+        "Email sent asynchronously (does not block booking response)",
+        "Email includes salon, service, staff, date/time, cancellation link",
+        "Failure to send does not roll back the booking"
+      ]
+    }
+  ]
+}
