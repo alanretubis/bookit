@@ -1,0 +1,144 @@
+// Prisma schema for BookIT — see SPEC.md §6 for the data model this implements.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  STAFF
+  ADMIN
+}
+
+enum BookingStatus {
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  phone     String?
+  role      UserRole @default(CUSTOMER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Set when role is STAFF or ADMIN — which salon this user belongs to.
+  salonId String?
+  salon   Salon?  @relation("SalonStaff", fields: [salonId], references: [id])
+
+  ownedSalons    Salon[]          @relation("SalonOwner")
+  staffServices  StaffService[]
+  availabilities Availability[]
+  bookingsAsCustomer Booking[]    @relation("BookingCustomer")
+  bookingsAsStaff    Booking[]    @relation("BookingStaff")
+
+  @@index([salonId])
+}
+
+model Salon {
+  id        String   @id @default(uuid())
+  name      String
+  address   String
+  timezone  String
+  hours     Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  ownerId String
+  owner   User   @relation("SalonOwner", fields: [ownerId], references: [id])
+
+  staff    User[]    @relation("SalonStaff")
+  services Service[]
+  bookings Booking[]
+
+  @@index([ownerId])
+}
+
+model Service {
+  id              String   @id @default(uuid())
+  name            String
+  description     String?
+  durationMinutes Int
+  price           Decimal  @db.Decimal(10, 2)
+  category        String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  salonId String
+  salon   Salon  @relation(fields: [salonId], references: [id])
+
+  staffServices StaffService[]
+  bookings      Booking[]
+
+  @@index([salonId])
+}
+
+model StaffService {
+  staffId   String
+  staff     User    @relation(fields: [staffId], references: [id])
+  serviceId String
+  service   Service @relation(fields: [serviceId], references: [id])
+
+  @@id([staffId, serviceId])
+}
+
+model Availability {
+  id          String   @id @default(uuid())
+  // Recurring weekly slot (0 = Sunday .. 6 = Saturday) OR a one-off date exception — not both.
+  dayOfWeek   Int?
+  date        DateTime? @db.Date
+  startTime   String
+  endTime     String
+  isException Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  staffId String
+  staff   User   @relation(fields: [staffId], references: [id])
+
+  @@index([staffId])
+}
+
+model Booking {
+  id        String        @id @default(uuid())
+  startTime DateTime
+  endTime   DateTime
+  status    BookingStatus @default(CONFIRMED)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  customerId String
+  customer   User   @relation("BookingCustomer", fields: [customerId], references: [id])
+
+  staffId String
+  staff   User   @relation("BookingStaff", fields: [staffId], references: [id])
+
+  salonId String
+  salon   Salon  @relation(fields: [salonId], references: [id])
+
+  serviceId String
+  service   Service @relation(fields: [serviceId], references: [id])
+
+  review Review?
+
+  @@index([staffId, startTime])
+  @@index([salonId, startTime])
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+
+  bookingId String  @unique
+  booking   Booking @relation(fields: [bookingId], references: [id])
+}
