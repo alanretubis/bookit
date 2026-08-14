@@ -25,8 +25,8 @@ sprint.json task  →  GitHub issue  →  branch  →  implement  →  test  →
 - Mark the task `status: "in_progress"` in `sprint.json` and commit that change.
 
 ### Step 2 — Branch
-- Create `feature/<issue-number>-<slug>` off the default branch (`main`).
-- Never work directly on `main`.
+- Create `feature/<issue-number>-<slug>` off the default branch (`develop`).
+- Never work directly on `develop` or `main`.
 
 ### Step 3 — Implement
 - Follow `agent.md` §3–§4 (workflow + coding standards).
@@ -54,13 +54,13 @@ sprint.json task  →  GitHub issue  →  branch  →  implement  →  test  →
 - Address review comments as additional commits on the same branch — do not force-push over review history unless requested.
 
 ### Step 7 — Merge
-- Squash-merge into `main` once approved and CI is green.
+- Squash-merge into `develop` once approved and CI is green.
 - Delete the feature branch after merge.
 - Set `sprint.json` task `status: "done"`.
 
 ### Step 8 — Deploy
-- Deployment to staging is automatic on merge to `main` via CI/CD.
-- Deployment to production requires a manual promotion step by a human — the agent never triggers a production deploy (agent.md §5).
+- Deployment to staging is automatic on merge to `develop` via CI/CD.
+- Production deploys happen via a separate release process: `develop` → `main` through a release PR, promoted manually by a human. The agent never merges into `main` or triggers a production deploy (agent.md §5).
 
 ### Step 9 — Sync
 - After merge, update `sprint.json` (`status: "done"`, closed issue link) and post a short summary comment on the GitHub issue.
@@ -88,9 +88,16 @@ Auto-merge without human review is permitted **only** for:
 
 Everything else — all feature work, all schema/API changes, anything touching booking logic, auth, or payments — requires human approval, per `agent.md` §5.
 
-## 7. Ownership
+## 7. Branching Strategy
+
+- **`develop`** — default branch. All feature branches are cut from here; all PRs target this branch. Auto-deploys to staging.
+- **`main`** — release/production branch. Never branched from or merged into directly by the agent. Updated only via a release PR (`develop` → `main`), opened and merged by a human, which triggers the production deploy.
+- **`feature/<issue-number>-<slug>`** — one per task, cut from `develop`, merged back into `develop`, deleted after merge.
+
+## 8. Ownership
 
 - **Product/scope decisions:** human product owner (SPEC.md is the record of truth once updated)
 - **Sprint planning:** human, reflected in `sprint.json`
 - **Implementation execution:** AI agent, per `agent.md`
 - **Merge/deploy authorization:** human, except the narrow auto-merge cases in §6
+- **Release (`develop` → `main`) and production deploy:** human only

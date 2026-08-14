@@ -22,7 +22,7 @@ If SPEC.md and an issue conflict, stop and flag it — do not silently pick one.
 
 1. Read the assigned task from `sprint.json` and its linked GitHub issue for full context.
 2. Confirm the task's acceptance criteria are understood; if ambiguous, ask before writing code.
-3. Create a branch: `feature/<issue-number>-<short-slug>` (e.g. `feature/42-staff-availability-api`).
+3. Create a branch off `develop`: `feature/<issue-number>-<short-slug>` (e.g. `feature/42-staff-availability-api`). `develop` is the default branch — never branch off or commit directly to `main`, which is reserved for releases.
 4. Implement the smallest change that satisfies the acceptance criteria — no speculative extras.
 5. Write/update tests covering the new behavior (unit tests minimum; integration tests for booking/scheduling logic).
 6. Run the full test suite and linter locally before proposing a commit.
@@ -47,6 +47,7 @@ If SPEC.md and an issue conflict, stop and flag it — do not silently pick one.
 - Do not merge your own PR unless `auto-dev.md` explicitly authorizes auto-merge for that class of change (e.g., docs-only, dependency patch bumps).
 - Do not modify `SPEC.md` scope, pricing/payment logic, or auth/RBAC rules without explicit human sign-off — these are product/security decisions.
 - Do not delete or force-push over another contributor's branch.
+- Do not branch from, commit to, or merge into `main` directly — `main` only receives merges from `develop` as part of a release, per `auto-dev.md` §7.
 - Do not add new third-party dependencies without checking for an existing library in the repo that already covers the need.
 - Do not commit secrets, API keys, or `.env` files. If you find one already committed, flag it immediately rather than silently removing it.
 - Do not run destructive database operations (drop table, truncate, delete without a scoped `WHERE`) outside of a migration reviewed by a human.
